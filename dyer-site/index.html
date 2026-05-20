@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dyer Construction Group</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0b1929;
+    --navy-mid:   #152540;
+    --navy-light: #1e3558;
+    --navy-pale:  #e8eef6;
+    --white:      #ffffff;
+    --off-white:  #f4f6f9;
+    --gray:       #6b7280;
+    --gray-light: #dde3ec;
+    --text:       #1a1a2e;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy); height: 72px;
+    padding: 0 clamp(1.5rem, 5vw, 4rem);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo img { height: 42px; width: auto; display: block; filter: brightness(0) invert(1); }
+  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 400; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { background: var(--white) !important; color: var(--navy) !important; padding: 8px 20px; font-weight: 500 !important; border-radius: 2px; }
+  .nav-cta:hover { background: var(--navy-pale) !important; color: var(--navy) !important; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+  .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: var(--navy); z-index: 99; padding: 1.5rem 2rem; flex-direction: column; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 16px; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu .m-cta { background: var(--white) !important; color: var(--navy) !important; text-align: center; padding: 12px; border-radius: 2px; font-weight: 500; margin-top: 0.5rem; border-bottom: none !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; position: relative; overflow: hidden; padding: 100px clamp(1.5rem, 5vw, 4rem) 4rem; }
+  .hero::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px); pointer-events: none; }
+  .hero-glow { position: absolute; right: -100px; top: 50%; transform: translateY(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(30,53,88,0.8) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 660px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; padding: 6px 14px; border-radius: 2px; margin-bottom: 1.5rem; }
+  .hero-badge::before { content: ''; width: 5px; height: 5px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+  .hero h1 { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(3.2rem, 7vw, 6rem); line-height: 0.92; color: var(--white); text-transform: uppercase; letter-spacing: -1.5px; margin-bottom: 1.5rem; }
+  .hero-sub { display: block; color: rgba(255,255,255,0.4); font-size: clamp(1rem, 2vw, 1.4rem); letter-spacing: 3px; font-weight: 700; text-transform: uppercase; margin-bottom: 0.3em; }
+  .hero p { color: rgba(255,255,255,0.6); font-size: clamp(1rem, 1.8vw, 1.1rem); line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-divider { display: flex; gap: clamp(2rem, 5vw, 4rem); margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; }
+  .hero-stat-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 3px; letter-spacing: 0.5px; }
+
+  /* BUTTONS */
+  .btn-primary { background: var(--white); color: var(--navy); padding: 14px 32px; text-decoration: none; font-weight: 500; font-size: 15px; border-radius: 2px; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--navy-pale); transform: translateY(-1px); }
+  .btn-navy { background: var(--navy); color: var(--white); padding: 14px 32px; text-decoration: none; font-weight: 500; font-size: 15px; border-radius: 2px; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-navy:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.25); padding: 14px 32px; text-decoration: none; font-weight: 400; font-size: 15px; border-radius: 2px; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+  /* MARQUEE */
+  .marquee-strip { background: var(--white); border-top: 1px solid var(--gray-light); border-bottom: 1px solid var(--gray-light); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-flex; gap: 3rem; animation: marquee 22s linear infinite; }
+  .marquee-item { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); display: inline-flex; align-items: center; gap: 12px; }
+  .marquee-dot { width: 4px; height: 4px; background: var(--navy-light); border-radius: 50%; opacity: 0.4; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTION COMMON */
+  section { padding: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem); }
+  .section-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--navy-light); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--navy-light); }
+  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; color: var(--navy); text-transform: uppercase; letter-spacing: -0.5px; }
+
+  /* SERVICES */
+  .services { background: var(--off-white); }
+  .services-head { margin-bottom: 3rem; }
+  .services-head p { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 420px; margin-top: 0.75rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1px; background: var(--gray-light); border: 1px solid var(--gray-light); }
+  .service-card { background: var(--white); padding: 2rem 1.75rem; transition: background 0.25s; cursor: default; }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .svc-icon { color: rgba(255,255,255,0.4); border-color: rgba(255,255,255,0.12); }
+  .service-card:hover .svc-name { color: var(--white); }
+  .service-card:hover .svc-desc { color: rgba(255,255,255,0.55); }
+  .svc-icon { width: 44px; height: 44px; border: 1.5px solid var(--gray-light); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--navy); transition: color 0.25s, border-color 0.25s; }
+  .svc-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .svc-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--navy); margin-bottom: 0.6rem; transition: color 0.25s; }
+  .svc-desc { font-size: 13.5px; color: var(--gray); line-height: 1.65; transition: color 0.25s; }
+
+  /* ABOUT */
+  .about { background: var(--navy); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  @media (max-width: 768px) { .about { grid-template-columns: 1fr; } }
+  .about .section-eyebrow { color: rgba(255,255,255,0.4); }
+  .about .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .about .section-title { color: var(--white); margin-bottom: 1.25rem; }
+  .about p { color: rgba(255,255,255,0.6); line-height: 1.75; font-size: 1rem; margin-bottom: 1rem; }
+  .about-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; }
+  .about-check { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: rgba(255,255,255,0.7); }
+  .about-check-icon { width: 18px; height: 18px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .about-check-icon svg { width: 10px; stroke: rgba(255,255,255,0.7); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .about-img-box { background: var(--navy-mid); border: 1px solid rgba(255,255,255,0.08); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .about-img-box::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px); }
+  .about-watermark { font-family: 'Barlow Condensed', sans-serif; font-size: 5rem; font-weight: 800; color: rgba(255,255,255,0.05); letter-spacing: -3px; text-transform: uppercase; user-select: none; position: relative; z-index: 1; }
+  .about-visual { position: relative; }
+  .about-tag { position: absolute; bottom: -1.25rem; right: -1.25rem; background: var(--white); padding: 1rem 1.25rem; }
+  .about-tag-num { font-family: 'Barlow Condensed', sans-serif; font-size: 2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+  .about-tag-label { font-size: 11px; color: var(--navy); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 2px; font-weight: 500; opacity: 0.6; }
+
+  /* PORTFOLIO */
+  .portfolio { background: var(--white); }
+  .portfolio-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; gap: 1rem; flex-wrap: wrap; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 640px) { .portfolio-grid { grid-template-columns: 1fr 1fr; } }
+  .portfolio-item { aspect-ratio: 4/3; background: var(--off-white); border: 1px solid var(--gray-light); overflow: hidden; position: relative; cursor: pointer; }
+  .portfolio-item.featured { grid-column: 1 / 3; aspect-ratio: 16/9; }
+  .portfolio-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .portfolio-item:hover img { transform: scale(1.04); }
+  .portfolio-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,25,41,0.85) 0%, transparent 55%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 1.25rem; }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-label { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; text-transform: uppercase; color: var(--white); letter-spacing: 0.5px; }
+  .portfolio-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--gray-light); }
+  .portfolio-category { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .portfolio-empty { grid-column: 1/-1; text-align: center; padding: 4rem 2rem; color: var(--gray); }
+  .portfolio-empty p { margin-top: 0.5rem; font-size: 14px; }
+
+  /* PROCESS */
+  .process { background: var(--off-white); }
+  .process-head { margin-bottom: 3rem; }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .process-step { padding: 2rem 1.5rem 2rem 0; position: relative; }
+  .process-step:not(:last-child)::after { content: '→'; position: absolute; right: -4px; top: 2.1rem; color: var(--gray-light); font-size: 1.5rem; }
+  .process-num { font-family: 'Barlow Condensed', sans-serif; font-size: 3.5rem; font-weight: 800; color: var(--gray-light); line-height: 1; margin-bottom: 0.4rem; }
+  .process-name { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; text-transform: uppercase; color: var(--navy); margin-bottom: 0.5rem; }
+  .process-desc { font-size: 13.5px; color: var(--gray); line-height: 1.6; }
+
+  /* CTA */
+  .cta { background: var(--navy); text-align: center; padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); position: relative; overflow: hidden; }
+  .cta::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px); }
+  .cta-inner { position: relative; z-index: 1; max-width: 580px; margin: 0 auto; }
+  .cta .section-eyebrow { justify-content: center; color: rgba(255,255,255,0.4); }
+  .cta .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .cta .section-title { color: var(--white); margin: 0.75rem 0 1.25rem; }
+  .cta p { color: rgba(255,255,255,0.55); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; }
+  .cta-contacts { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .cta-contact { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 15px; transition: color 0.2s; }
+  .cta-contact:hover { color: var(--white); }
+  .cta-contact-icon { width: 34px; height: 34px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cta-contact-icon svg { width: 15px; stroke: rgba(255,255,255,0.7); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* FOOTER */
+  footer { background: #060e18; padding: 2.5rem clamp(1.5rem, 5vw, 4rem); border-top: 1px solid rgba(255,255,255,0.05); }
+  .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .footer-logo img { height: 32px; filter: brightness(0) invert(1); opacity: 0.4; }
+  .footer-links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.7); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.18); margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+    .process-step:not(:last-child)::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://images.squarespace-cdn.com/content/v1/69e7947ac4c57a6a98bc9db5/eb2b9a38-3469-465e-9260-b0d3c2ad627b/DCG+-+FF.pdf.png?format=1500w" alt="Dyer Construction Group">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#contact" class="m-cta" onclick="closeMenu()">Get a Free Quote</a>
+</div>
+
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Dallas–Fort Worth, TX</div>
+    <h1>
+      <span class="hero-sub" id="hero-sub">Licensed General Contractor</span>
+      <span id="hero-headline">Built to Last.</span>
+    </h1>
+    <p id="hero-subtext">Commercial construction, renovation, roofing, and outdoor living — delivered with skill and integrity across the DFW metroplex.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a Free Estimate</a>
+      <a href="#portfolio" class="btn-outline">View Our Work</a>
+    </div>
+    <div class="hero-divider">
+      <div><div class="hero-stat-num">DFW</div><div class="hero-stat-label">Metroplex Service Area</div></div>
+      <div><div class="hero-stat-num">6+</div><div class="hero-stat-label">Service Categories</div></div>
+      <div><div class="hero-stat-num">LIC.</div><div class="hero-stat-label">Licensed &amp; Insured</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Commercial Construction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Remodeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Roofing Services</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Outdoor Living</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>New Construction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>General Repairs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dallas–Fort Worth</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Commercial Construction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Remodeling</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Roofing Services</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Outdoor Living</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>New Construction</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>General Repairs</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Dallas–Fort Worth</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="services-head">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Complete Construction<br>Services</h2>
+    <p>From ground-up commercial builds to backyard transformations — every phase handled with skill and integrity.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div class="svc-name">Commercial Construction</div>
+      <div class="svc-desc">Ground-up construction and renovation for offices, retail, and other commercial spaces.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg></div>
+      <div class="svc-name">Remodeling</div>
+      <div class="svc-desc">Kitchens, bathrooms, and full interior renovations — improved function and lasting appearance.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11H3z"/><path d="M9 21V12h6v9"/></svg></div>
+      <div class="svc-name">Roofing Services</div>
+      <div class="svc-desc">Repairs, full replacements, and thorough inspections — dependable roofing solutions.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div class="svc-name">New Construction</div>
+      <div class="svc-desc">From planning and framing to finishing details — strong, reliable structures built to your needs.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="svc-name">Outdoor Living</div>
+      <div class="svc-desc">Patios, pergolas, outdoor kitchens, pools, fire features, and entertainment areas built to impress.</div>
+    </div>
+    <div class="service-card">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.77 3.77z"/></svg></div>
+      <div class="svc-name">General Repairs</div>
+      <div class="svc-desc">Structural fixes, exterior repairs, drywall, trim, and everyday construction needs.</div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-eyebrow">About Us</div>
+    <h2 class="section-title">Your Trusted<br>DFW Contractor</h2>
+    <p>Dyer Construction Group is a licensed general contractor proudly serving the Dallas–Fort Worth area. We bring professional expertise and genuine care to every project.</p>
+    <p>Whether you're building from scratch, renovating an existing space, or need reliable repairs, our team delivers quality that lasts.</p>
+    <div class="about-checks">
+      <div class="about-check"><div class="about-check-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>Licensed &amp; Insured</div>
+      <div class="about-check"><div class="about-check-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>DFW Area Experts</div>
+      <div class="about-check"><div class="about-check-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>Commercial &amp; Residential</div>
+      <div class="about-check"><div class="about-check-icon"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>Free Estimates</div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-img-box"><div class="about-watermark">DCG</div></div>
+    <div class="about-tag">
+      <div class="about-tag-num">DFW</div>
+      <div class="about-tag-label">Proudly Serving</div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+  <div class="portfolio-head">
+    <div>
+      <div class="section-eyebrow">Our Work</div>
+      <h2 class="section-title">Recent Projects</h2>
+    </div>
+    <a href="#contact" class="btn-navy">Start Your Project</a>
+  </div>
+  <div class="portfolio-grid" id="portfolio-grid">
+    <!-- Populated by JS from _data/portfolio/ -->
+    <div class="portfolio-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+      <p>Portfolio photos will appear here.<br>Add projects in the admin panel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="process-head">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Simple, Clear Process</h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step"><div class="process-num">01</div><div class="process-name">Free Consultation</div><div class="process-desc">Reach out by phone or email. We discuss your vision, scope, and timeline at no cost.</div></div>
+    <div class="process-step"><div class="process-num">02</div><div class="process-name">Site Assessment</div><div class="process-desc">We visit your site and gather everything needed for an accurate estimate.</div></div>
+    <div class="process-step"><div class="process-num">03</div><div class="process-name">Detailed Proposal</div><div class="process-desc">A clear, itemized proposal with timeline, materials, and pricing — no surprises.</div></div>
+    <div class="process-step"><div class="process-num">04</div><div class="process-name">Build &amp; Deliver</div><div class="process-desc">Our team gets to work and keeps you updated at every stage until completion.</div></div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Ready to Build<br>Something Great?</h2>
+    <p>Whether you have a detailed plan or just an idea, we're here to help bring it to life. Reach out for your free estimate.</p>
+    <div class="cta-contacts">
+      <a href="tel:9726545757" class="cta-contact" id="contact-phone">
+        <div class="cta-contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 010 2.2 2 2 0 012 .02h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg></div>
+        <span id="phone-text">(972) 654-5757</span>
+      </a>
+      <a href="mailto:zac@dyercompany.com" class="cta-contact" id="contact-email">
+        <div class="cta-contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <span id="email-text">zac@dyercompany.com</span>
+      </a>
+      <a href="https://www.facebook.com/people/Dyer-Construction-Group/61550735023160/" class="cta-contact" id="contact-fb" target="_blank" rel="noopener">
+        <div class="cta-contact-icon"><svg viewBox="0 0 24 24" fill="rgba(255,255,255,0.7)" stroke="none"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></div>
+        Facebook
+      </a>
+    </div>
+    <a href="mailto:zac@dyercompany.com" class="btn-primary" id="cta-btn" style="font-size:16px;padding:16px 44px;">Request a Free Estimate</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="https://images.squarespace-cdn.com/content/v1/69e7947ac4c57a6a98bc9db5/eb2b9a38-3469-465e-9260-b0d3c2ad627b/DCG+-+FF.pdf.png?format=1500w" alt="Dyer Construction Group">
+    </div>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2025 Dyer Construction Group &nbsp;·&nbsp; Dallas–Fort Worth, TX &nbsp;·&nbsp; <span id="footer-phone">(972) 654-5757</span></div>
+</footer>
+
+<script>
+// ── NAV ──
+function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+function closeMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const el = document.getElementById(a.getAttribute('href').slice(1));
+    if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); closeMenu(); }
+  });
+});
+
+// ── NETLIFY IDENTITY ──
+if (window.netlifyIdentity) {
+  window.netlifyIdentity.on('init', user => {
+    if (!user) {
+      window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
+    }
+  });
+}
+
+// ── LOAD SITE DATA FROM JSON FILES ──
+async function loadSiteData() {
+  try {
+    const res = await fetch('/_data/general.json');
+    if (!res.ok) return;
+    const data = await res.json();
+
+    if (data.hero_headline) document.getElementById('hero-headline').textContent = data.hero_headline;
+    if (data.hero_subtext) document.getElementById('hero-subtext').textContent = data.hero_subtext;
+
+    if (data.phone) {
+      const p = data.phone;
+      const phoneLink = document.getElementById('contact-phone');
+      document.getElementById('phone-text').textContent = p;
+      document.getElementById('footer-phone').textContent = p;
+      phoneLink.href = 'tel:' + p.replace(/\D/g,'');
+    }
+    if (data.email) {
+      document.getElementById('email-text').textContent = data.email;
+      document.getElementById('contact-email').href = 'mailto:' + data.email;
+      document.getElementById('cta-btn').href = 'mailto:' + data.email;
+    }
+    if (data.facebook) {
+      document.getElementById('contact-fb').href = data.facebook;
+    }
+  } catch(e) { /* use defaults */ }
+}
+
+// ── LOAD PORTFOLIO FROM JSON FILES ──
+async function loadPortfolio() {
+  // Netlify CMS saves files to _data/portfolio/*.json
+  // We fetch a manifest or try known filenames. 
+  // Best approach: fetch the directory listing via a pre-built manifest.
+  try {
+    const res = await fetch('/_data/portfolio/manifest.json');
+    if (!res.ok) throw new Error('no manifest');
+    const files = await res.json(); // array of filenames
+
+    const projects = await Promise.all(
+      files.map(f => fetch('/_data/portfolio/' + f).then(r => r.json()).catch(() => null))
+    );
+    renderPortfolio(projects.filter(Boolean));
+  } catch(e) {
+    // fallback: try to load projects directly if manifest missing
+  }
+}
+
+function renderPortfolio(projects) {
+  if (!projects.length) return;
+  const grid = document.getElementById('portfolio-grid');
+  grid.innerHTML = '';
+
+  // Sort: featured first
+  projects.sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+
+  projects.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'portfolio-item' + (p.featured && i === 0 ? ' featured' : '');
+
+    if (p.image) {
+      const img = document.createElement('img');
+      img.src = p.image;
+      img.alt = p.title || '';
+      img.loading = 'lazy';
+      div.appendChild(img);
+    } else {
+      div.innerHTML = '<div class="portfolio-placeholder"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg></div>';
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'portfolio-overlay';
+    overlay.innerHTML = `
+      ${p.category ? `<div class="portfolio-category">${p.category}</div>` : ''}
+      <div class="portfolio-label">${p.title || ''}</div>
+    `;
+    div.appendChild(overlay);
+    grid.appendChild(div);
+  });
+}
+
+loadSiteData();
+loadPortfolio();
+</script>
+</body>
+</html>

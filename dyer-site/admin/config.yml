@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "General Info"
+        name: "general"
+        file: "_data/general.json"
+        fields:
+          - { label: "Phone Number", name: "phone", widget: "string", default: "(972) 654-5757" }
+          - { label: "Email Address", name: "email", widget: "string", default: "zac@dyercompany.com" }
+          - { label: "Facebook URL", name: "facebook", widget: "string" }
+          - { label: "Hero Headline", name: "hero_headline", widget: "string", default: "Built to Last." }
+          - { label: "Hero Subtext", name: "hero_subtext", widget: "text", default: "Commercial construction, renovation, roofing, and outdoor living — delivered with skill and integrity across the DFW metroplex." }
+
+  - name: "portfolio"
+    label: "Portfolio Projects"
+    folder: "_data/portfolio"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Project Name", name: "title", widget: "string" }
+      - { label: "Photo", name: "image", widget: "image" }
+      - { label: "Category", name: "category", widget: "select", options: ["Commercial Construction", "Remodeling", "Roofing", "Outdoor Living", "New Construction", "General Repairs"] }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Featured (shows large)", name: "featured", widget: "boolean", default: false }
